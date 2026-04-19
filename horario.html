@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Personal Website - Schedule</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header></header>
+  <nav></nav>
+
+  <main>
+    <section>
+      <h2>Schedule</h2>
+      <p>
+        Below is my weekly schedule for April/2026, for the 2nd year of the
+        Computer Engineering degree at IPBeja.
+      </p>
+
+      <!-- The table is generated entirely by JavaScript -->
+      <div id="schedule-container"></div>
+    </section>
+  </main>
+
+  <footer></footer>
+
+  <script src="lib.js"></script>
+  <script>
+    // ---- Schedule data passed as parameters to buildScheduleTable() ----
+
+    const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+
+    const timeSlots = [
+      "09:00", "10:00", "11:00", "12:00", "13:00",
+      "14:00", "15:00", "16:00", "17:00", "18:00"
+    ];
+
+    // Each course object:
+    //   name       - course name
+    //   type       - class type (TP / PL)
+    //   room       - room info
+    //   days       - array of column indices (0=Mon ... 4=Fri)
+    //   startRow   - which time row it begins (0 = 09:00, 1 = 10:00, ...)
+    //   rowSpan    - how many rows it occupies
+    //   colorClass - CSS class for background color
+
+    const courses = [
+      {
+        name: "Data Structures & Algorithms",
+        type: "(PL)",
+        room: "Lab. 10 ESTIG - TB",
+        days: [1],          // Tuesday
+        startRow: 1,        // 10:00
+        rowSpan: 3,         // 10:00 - 12:00
+        colorClass: "cu-eda"
+      },
+      {
+        name: "Web & Mobile Technologies",
+        type: "(PL)",
+        room: "Lab. 12 ESTIG - TB",
+        days: [4],          // Friday
+        startRow: 1,        // 10:00
+        rowSpan: 3,
+        colorClass: "cu-twam"
+      },
+      {
+        name: "Data Structures & Algorithms",
+        type: "(TP)",
+        room: "Lab. 10 ESTIG - TA",
+        days: [0],          // Monday
+        startRow: 5,        // 14:00
+        rowSpan: 3,
+        colorClass: "cu-eda"
+      },
+      {
+        name: "Computer Networks II",
+        type: "(TP)",
+        room: "Lab. 11 ESTIG - TA",
+        days: [1],          // Tuesday
+        startRow: 5,
+        rowSpan: 3,
+        colorClass: "cu-rc"
+      },
+      {
+        name: "Web & Mobile Technologies",
+        type: "(TP)",
+        room: "Lab. 10 ESTIG - TA",
+        days: [2],          // Wednesday
+        startRow: 5,
+        rowSpan: 3,
+        colorClass: "cu-twam"
+      },
+      {
+        name: "Software Engineering",
+        type: "(TP)",
+        room: "Lab. 12 ESTIG - TA",
+        days: [3],          // Thursday
+        startRow: 5,
+        rowSpan: 3,
+        colorClass: "cu-es"
+      },
+      {
+        name: "Human-Computer Interaction",
+        type: "(TP)",
+        room: "Lab. 8 ESTIG - TA",
+        days: [4],          // Friday
+        startRow: 5,
+        rowSpan: 3,
+        colorClass: "cu-ipc"
+      }
+    ];
+
+    buildScheduleTable("schedule-container", days, timeSlots, courses);
+  </script>
+</body>
+</html>
